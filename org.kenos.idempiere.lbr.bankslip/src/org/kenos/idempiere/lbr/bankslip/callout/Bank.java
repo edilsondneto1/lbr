@@ -14,7 +14,7 @@ import org.kenos.idempiere.lbr.bankslip.model.MLBRBank;
  * 	@author Ricardo Santana
  *	@version $Id: Bank.java, v1.0 2017/MM/DD 5:10:03 PM, ralexsander Exp $
  */
-public class Bank implements IColumnCallout 
+public class Bank   implements IColumnCallout 
 {
 	/**
 	 * 	Fill bank field

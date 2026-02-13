@@ -76,13 +76,13 @@ echo "            Port: ${PORT}"
 echo
 
 #	Check if password is already saved
-if ! grep -q "$HOST\:$PORT\:$DATABASE\:$USER\:*" $PGPASS; then
+if ! grep -q "$HOST\:$PORT\:\*\:$USER\:*" $PGPASS; then
 	
 	#	Password prompt
 	read -p "Enter Password: " pass
 	echo
 	
-	echo "$HOST:$PORT:$DATABASE:$USER:$pass" >> $PGPASS
+	echo "$HOST:$PORT:*:$USER:$pass" >> $PGPASS
 	
 fi
 
@@ -123,7 +123,7 @@ do
     if [ -d ${FOLDER}/postgresql ]
     then
         cd ${FOLDER}/postgresql
-        find . -name '*.sql' -type f | sort -u | sort -k1.1,1.12 -n | sed 's!.*/!!' >> /tmp/lisFS.txt
+        find . -name '*.sql' -type f -exec basename {} \; | sort -u | sort -k1.1,1.12 -n >> /tmp/lisFS.txt
         cd ../..
     fi
 done
